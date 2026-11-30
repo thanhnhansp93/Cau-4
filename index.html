@@ -1,0 +1,672 @@
+<!doctype html>
+<html lang="vi">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Thử Thách Toán Học</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&amp;display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.577.0/dist/umd/lucide.min.js"></script>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      },
+      svg: { fontCache: 'global' }
+    };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" async></script>
+  <style>
+    :root {
+      --ink: #213c46;
+      --teal: #168c92;
+      --deep: #08686e;
+      --yellow: #ffd369;
+      --cream: #fff9e9;
+      --pink: #ff8e9d;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      font-family: "Nunito", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 12% 8%, #d9f7ee 0, transparent 36%),
+        radial-gradient(circle at 90% 85%, #ffe9b7 0, transparent 38%),
+        #f9fbf3;
+      -webkit-tap-highlight-color: transparent;
+    }
+    button, input { font-family: "Nunito", sans-serif; }
+    button { cursor: pointer; touch-action: manipulation; }
+    button:focus-visible, input:focus-visible { outline: 3px solid #ec7a75; outline-offset: 2px; }
+
+    .shell {
+      width: min(100% - 20px, 500px);
+      margin: 0 auto;
+      padding: max(12px, env(safe-area-inset-top)) 0 max(28px, env(safe-area-inset-bottom));
+    }
+    .top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      font-weight: 900;
+      letter-spacing: .05em;
+      color: var(--deep);
+    }
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 32px;
+      height: 32px;
+      flex: 0 0 32px;
+      border-radius: 10px;
+      background: var(--yellow);
+      transform: rotate(-7deg);
+      font-size: 18px;
+    }
+    .sound {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+      border: 1.5px solid #b7ddd9;
+      border-radius: 999px;
+      background: #fff;
+      padding: 7px 11px;
+      color: var(--deep);
+      font-size: 12.5px;
+      font-weight: 800;
+    }
+    .sound svg { width: 16px; height: 16px; }
+
+    .card {
+      position: relative;
+      overflow: hidden;
+      background: #fffefb;
+      border: 2px solid #d9ebe4;
+      border-radius: 24px;
+      box-shadow: 0 10px 0 #d8e9df, 0 18px 36px #3267611a;
+      padding: 20px 18px 24px;
+    }
+    .card:before {
+      content: "";
+      position: absolute;
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      background: #e9f8f2;
+      right: -55px;
+      top: -65px;
+      pointer-events: none;
+    }
+
+    .screen { display: none; position: relative; z-index: 1; }
+    .screen.active { display: block; }
+
+    .eyebrow {
+      display: inline-block;
+      color: var(--deep);
+      background: #dff7f0;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+    h1 {
+      font-size: clamp(32px, 9.5vw, 44px);
+      line-height: 1.08;
+      margin: 14px 0 10px;
+      letter-spacing: -.03em;
+      color: #164951;
+    }
+    h2 {
+      font-size: clamp(24px, 7vw, 32px);
+      line-height: 1.15;
+      margin: 12px 0;
+      color: #164951;
+    }
+    p { line-height: 1.6; }
+    .intro-copy { font-size: 16px; margin: 0 0 18px; }
+    .intro-decoration { font-size: 40px; margin-bottom: 4px; line-height: 1.1; }
+
+    .fields {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin: 16px 0 16px;
+    }
+    label {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 900;
+      margin-bottom: 6px;
+    }
+    input[type="text"] {
+      width: 100%;
+      min-height: 46px;
+      border: 2px solid #cddfd8;
+      border-radius: 14px;
+      padding: 10px 14px;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+      background: #fff;
+    }
+    input[type="text"]::placeholder { color: #97aaa9; font-size: 15px; }
+
+    .primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      min-height: 50px;
+      border: 0;
+      border-radius: 15px;
+      background: var(--teal);
+      color: #fff;
+      padding: 13px 20px;
+      font-size: 16px;
+      font-weight: 900;
+      box-shadow: 0 4px 0 var(--deep);
+      transition: transform .12s, box-shadow .12s;
+    }
+    .primary:hover { transform: translateY(-1px); }
+    .primary:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--deep); }
+    .primary:disabled { opacity: .5; cursor: not-allowed; transform: none; }
+    .primary svg { width: 18px; height: 18px; }
+
+    .hint { color: #64817f; font-size: 13px; margin: 12px 0 0; text-align: center; }
+
+    .status-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .student-pill {
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      border-radius: 999px;
+      background: #edf8f4;
+      padding: 7px 12px;
+      color: var(--deep);
+      font-weight: 800;
+      font-size: 13px;
+    }
+    .timer {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+      padding: 7px 12px;
+      border-radius: 12px;
+      background: #fff2cf;
+      font-size: 16px;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      color: #725019;
+    }
+    .timer.urgent { background: #ffe5e5; color: #b93443; animation: pulse 1s infinite; }
+    .timer svg { width: 17px; height: 17px; }
+
+    .illustration-frame {
+      background: #fff;
+      border: 2px solid #edf1e7;
+      border-radius: 18px;
+      padding: 8px;
+      margin: 0 0 14px;
+    }
+    .illustration-frame img {
+      display: block;
+      width: 100%;
+      max-height: 220px;
+      margin: 0 auto;
+      object-fit: contain;
+    }
+
+    .question-label {
+      color: var(--teal);
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      margin: 0 0 6px;
+    }
+    .question-text {
+      font-size: 15.5px;
+      line-height: 1.62;
+      font-weight: 800;
+      margin: 0 0 16px;
+      color: var(--ink);
+    }
+    .question-sub {
+      margin: 8px 0 0;
+      font-weight: 700;
+    }
+    .question-note {
+      margin: 10px 0 0;
+      font-size: 14px;
+      font-weight: 900;
+      color: var(--deep);
+    }
+
+    .parts-box {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+    .part-block {
+      background: #f5fbf9;
+      border: 1.5px solid #d7ece5;
+      border-radius: 16px;
+      padding: 12px 13px;
+    }
+    .part-title {
+      font-size: 14px;
+      font-weight: 900;
+      color: var(--deep);
+      margin: 0 0 8px;
+    }
+    .part-row {
+      margin-top: 10px;
+    }
+    .part-row:first-child {
+      margin-top: 0;
+    }
+    .choice-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .choice-option {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 44px;
+      padding: 8px 10px;
+      margin: 0;
+      border: 2px solid #cddfd8;
+      border-radius: 12px;
+      background: #fff;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--ink);
+      cursor: pointer;
+      transition: border-color .12s, background-color .12s, color .12s;
+    }
+    .choice-option input[type="radio"] {
+      accent-color: var(--teal);
+      width: 16px;
+      height: 16px;
+      margin: 0;
+      cursor: pointer;
+    }
+    .choice-option:has(input:checked) {
+      border-color: var(--teal);
+      background: #e3f6f1;
+      color: var(--deep);
+    }
+
+    .message {
+      min-height: 20px;
+      color: #b93443;
+      font-size: 13.5px;
+      font-weight: 800;
+      margin: 8px 0 0;
+    }
+
+    .result { text-align: center; }
+    .result-icon {
+      display: grid;
+      place-items: center;
+      width: 76px;
+      height: 76px;
+      margin: 4px auto 14px;
+      border-radius: 22px;
+      background: #fff0d1;
+      font-size: 40px;
+      transform: rotate(-8deg);
+    }
+    .result p { max-width: 100%; margin: 0 auto 16px; font-size: 15.5px; }
+    .gift-ticket {
+      margin: 14px auto 8px;
+      border: 2.5px dashed #e9b95a;
+      border-radius: 18px;
+      background: #fff8df;
+      padding: 18px 14px;
+      box-shadow: 0 6px 0 #f5e4b7;
+    }
+    .ticket-heading {
+      font-size: 22px;
+      color: #aa6528;
+      font-weight: 900;
+      letter-spacing: .04em;
+      margin: 0 0 4px;
+    }
+    .gift-image {
+      display: block;
+      font-size: 62px;
+      line-height: 1.2;
+      margin: 4px auto;
+      filter: drop-shadow(0 5px 2px #d09f5750);
+    }
+    .correct-text {
+      font-size: 22px;
+      color: #087f76;
+      font-weight: 900;
+      letter-spacing: .06em;
+      margin: 0 0 8px;
+    }
+    .ticket-name { font-size: 16.5px; font-weight: 900; margin: 0 0 8px; overflow-wrap: anywhere; }
+    .ticket-time {
+      display: inline-block;
+      margin: 0 0 10px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: #fff;
+      border: 1.5px solid #edd08c;
+      color: #874e18;
+      font-size: 14px;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+    }
+    .ticket-note { font-size: 14px; margin: 0; }
+
+    .confetti { pointer-events: none; position: fixed; inset: 0; overflow: hidden; z-index: 10; }
+    .confetti-piece { position: absolute; top: -25px; width: 9px; height: 15px; opacity: .9; animation: fall linear forwards; }
+    @keyframes fall { to { transform: translateY(110vh) rotate(850deg); opacity: 0; } }
+    @keyframes pulse { 50% { transform: scale(1.04); } }
+
+    @media (min-width: 540px) {
+      .shell { width: min(100% - 28px, 640px); padding: 24px 0 40px; }
+      .card { border-radius: 28px; padding: 32px 34px; box-shadow: 0 14px 0 #d8e9df, 0 24px 48px #3267611a; }
+      .brand { font-size: 14.5px; letter-spacing: .07em; }
+      .brand-mark { width: 38px; height: 38px; font-size: 22px; }
+      .sound { font-size: 14px; padding: 8px 13px; }
+      .fields { grid-template-columns: 1.5fr 1fr; gap: 14px; }
+      .illustration-frame img { max-height: 250px; }
+      .question-text { font-size: 18px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *:before, *:after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+  </style>
+ </head>
+ <body>
+  <div class="shell">
+   <header class="top canva-header">
+    <div class="brand">
+     <span class="brand-mark" aria-hidden="true">✦</span><span>THỬ THÁCH TOÁN HỌC</span>
+    </div>
+    <button id="sound-toggle" class="sound canva-button" type="button" aria-pressed="true"><i data-lucide="volume-2"></i><span id="sound-label">Âm thanh: Bật</span></button>
+   </header>
+   <main class="card canva-card">
+    <section id="intro-screen" class="screen active canva-section" aria-labelledby="intro-title">
+     <div class="intro-decoration" aria-hidden="true">📐 ✨</div>
+     <span class="eyebrow canva-tag">Sẵn sàng chưa?</span>
+     <h1 id="intro-title">Thử Thách<br>Toán Học</h1>
+     <p class="intro-copy canva-text">Một câu hỏi, ba phút để tìm lời giải. Điền thông tin của em và bắt đầu thử thách nhé!</p>
+     <form id="start-form">
+      <div class="fields">
+       <div>
+        <label for="student-name">Họ và tên</label>
+        <input id="student-name" class="canva-input" type="text" maxlength="80" autocomplete="name" placeholder="Nhập họ và tên" required>
+       </div>
+       <div>
+        <label for="student-class">Lớp</label>
+        <input id="student-class" class="canva-input" type="text" maxlength="30" placeholder="Ví dụ: 5A" required>
+       </div>
+      </div>
+      <button id="start-button" class="primary canva-button" type="submit">Bắt đầu chơi <i data-lucide="arrow-right"></i></button>
+      <p id="start-message" class="message" role="status"></p>
+     </form>
+     <p class="hint canva-text">⏱ Thời gian làm bài: 05:00</p>
+    </section>
+
+    <section id="question-screen" class="screen canva-section" aria-labelledby="question-title">
+     <div class="status-row">
+      <span id="student-pill" class="student-pill canva-tag"></span>
+      <div id="timer" class="timer canva-progress" role="timer" aria-label="Thời gian còn lại">
+       <i data-lucide="clock-3"></i><span id="timer-value">05:00</span>
+      </div>
+     </div>
+     <figure class="illustration-frame">
+      <img id="question-illustration" class="canva-image" src="./math-students4.png" alt="Minh họa" loading="lazy">
+     </figure>
+     <p class="question-label">Thử thách số 4</p>
+     <div id="question-title" class="question-text">
+      <p style="margin:0;">Một nhóm học sinh đề xuất thiết kế đường dốc thẳng từ sân lên phòng sinh hoạt của trung tâm. Trên bản vẽ mặt cắt, đường dốc, mặt sân và bức tường tạo thành một tam giác vuông. Nền phòng cao hơn mặt sân $0,6\text{ m}$ và chiều dài đường dốc lớn hơn khoảng cách từ chân đường dốc đến chân tường $0,04\text{ m}$.</p>
+      <p class="question-sub">a) Tính số đo góc tạo bởi đường dốc với mặt sân (làm tròn đến hàng đơn vị của độ).</p>
+      <p class="question-sub">b) Theo quy chuẩn an toàn, góc nghiêng của đường dốc so với mặt sân không được vượt quá $6^\circ$. Hỏi thiết kế ban đầu của nhóm học sinh có đạt chuẩn an toàn không? Nếu chưa đạt, để góc nghiêng giảm xuống còn đúng $6^\circ$ (giữ nguyên độ cao $0,6\text{ m}$) thì phải dịch chuyển chân đường dốc $A$ ra xa chân tường $B$ thêm bao nhiêu mét (làm tròn kết quả đến chữ số thập phân thứ hai)?</p>
+      <p class="question-note">Lưu ý: Nhập đáp án là số, không ghi đơn vị độ, mét.</p>
+     </div>
+     <form id="answer-form">
+      <div class="parts-box">
+       <div class="part-block">
+        <p class="part-title">Câu a</p>
+        <label for="answer-a">Đáp án câu a</label>
+        <input id="answer-a" class="canva-input" type="text" inputmode="numeric" autocomplete="off" placeholder="Nhập đáp án câu a">
+       </div>
+       <div class="part-block">
+        <p class="part-title">Câu b</p>
+        <div class="part-row">
+         <div class="choice-group" role="radiogroup" aria-label="Đánh giá chuẩn an toàn">
+          <label class="choice-option">
+           <input type="radio" name="safety-status" value="Đạt chuẩn">
+           <span>Đạt chuẩn</span>
+          </label>
+          <label class="choice-option">
+           <input type="radio" name="safety-status" value="Chưa đạt">
+           <span>Chưa đạt</span>
+          </label>
+         </div>
+        </div>
+        <div class="part-row">
+         <label for="answer-b">Dịch chuyển ra xa thêm:</label>
+         <input id="answer-b" class="canva-input" type="text" inputmode="decimal" autocomplete="off" placeholder="Ví dụ: 5,14">
+        </div>
+       </div>
+      </div>
+      <button id="submit-answer" class="primary canva-button" type="submit">Gửi đáp án <i data-lucide="send"></i></button>
+      <p id="answer-message" class="message" role="status"></p>
+     </form>
+    </section>
+
+    <section id="correct-screen" class="screen result canva-section" aria-labelledby="correct-title">
+     <span class="eyebrow canva-tag">Hoàn thành thử thách</span>
+     <h2 id="correct-title">Xuất xắc!</h2>
+     <p>Chúc mừng em đã nhận được một phần quà đặc biệt!</p>
+     <div class="gift-ticket canva-card">
+      <div class="ticket-heading">PHIẾU NHẬN QUÀ ĐẶC BIỆT</div>
+      <span class="gift-image" role="img" aria-label="Hộp quà">🎁🎁🎁</span>
+      <div class="correct-text">CHÚC MỪNG</div>
+      <div id="ticket-student" class="ticket-name"></div>
+      <div id="ticket-time" class="ticket-time"></div>
+      <p class="ticket-note">Hãy mang phiếu này đến thầy cô để nhận quà nhé!.</p>
+     </div>
+    </section>
+
+    <section id="wrong-screen" class="screen result canva-section" aria-labelledby="wrong-title">
+     <div class="result-icon" aria-hidden="true">💭</div>
+     <span class="eyebrow canva-tag">Chưa chính xác</span>
+     <h2 id="wrong-title">Tiếc quá!</h2>
+     <p>Đáp án của em chưa đúng. Thử thách đã kết thúc.</p>
+    </section>
+
+    <section id="timeout-screen" class="screen result canva-section" aria-labelledby="timeout-title">
+     <div class="result-icon" aria-hidden="true">⏰</div>
+     <span class="eyebrow canva-tag">Hết thời gian</span>
+     <h2 id="timeout-title">Hết giờ rồi!</h2>
+     <p>Thời gian đã kết thúc. Thử thách đã kết thúc.</p>
+    </section>
+   </main>
+  </div>
+  <div id="confetti" class="confetti" aria-hidden="true"></div>
+  <script>
+    (() => {
+      const KEY = 'math-challenge-3-over-2-v1';
+      const DURATION = 300000;
+      const screens = ['intro', 'question', 'correct', 'wrong', 'timeout'];
+      const $ = id => document.getElementById(id);
+      let state = { screen: 'intro', name: '', studentClass: '', startedAt: null, elapsedMs: null, sound: true };
+      let audioContext, lastTick = -1;
+
+      try {
+        const saved = JSON.parse(localStorage.getItem(KEY) || 'null');
+        if (saved && screens.includes(saved.screen)) state = { ...state, ...saved };
+      } catch (_) {}
+
+      function typesetMath() {
+        if (window.MathJax && typeof window.MathJax.typesetPromise === 'function') {
+          window.MathJax.typesetPromise().catch(() => {});
+        }
+      }
+      function formatElapsed(ms) {
+        const totalSeconds = Math.max(0, Math.round(Number(ms || 0) / 1000));
+        const minutes = Math.floor(totalSeconds / 60);
+        const seconds = totalSeconds % 60;
+        if (minutes > 0) {
+          return `${String(minutes).padStart(2, '0')} phút ${String(seconds).padStart(2, '0')} giây`;
+        }
+        return `${seconds} giây`;
+      }
+      function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); return true; } catch (_) { return false; } }
+      function finish(screen) {
+        if (state.screen !== 'question') return;
+        const usedMs = Math.min(DURATION, Math.max(0, Date.now() - Number(state.startedAt || Date.now())));
+        state.elapsedMs = usedMs;
+        state.screen = screen;
+        save();
+        render();
+      }
+      function audio() {
+        try {
+          audioContext ||= new (window.AudioContext || window.webkitAudioContext)();
+          if (audioContext.state === 'suspended') audioContext.resume();
+          return audioContext;
+        } catch (_) { return null; }
+      }
+      function tone(frequency, duration, type = 'sine', volume = .035, delay = 0) {
+        if (!state.sound) return;
+        const ctx = audio(); if (!ctx) return;
+        const osc = ctx.createOscillator(), gain = ctx.createGain(), time = ctx.currentTime + delay;
+        osc.type = type; osc.frequency.setValueAtTime(frequency, time);
+        gain.gain.setValueAtTime(volume, time); gain.gain.exponentialRampToValueAtTime(.001, time + duration);
+        osc.connect(gain); gain.connect(ctx.destination); osc.start(time); osc.stop(time + duration);
+      }
+      function celebrate() {
+        [523, 659, 784, 1047].forEach((f, i) => tone(f, .24, 'sine', .09, i * .13));
+        const box = $('confetti'); box.replaceChildren();
+        const colors = ['#ffce58', '#15959a', '#ff8e9d', '#8bcdaa', '#8865c5'];
+        for (let i = 0; i < 75; i++) {
+          const piece = document.createElement('span'); piece.className = 'confetti-piece';
+          piece.style.left = Math.random() * 100 + '%'; piece.style.background = colors[i % colors.length];
+          piece.style.animationDuration = (2.5 + Math.random() * 2.5) + 's';
+          piece.style.animationDelay = (Math.random() * .7) + 's';
+          box.appendChild(piece);
+        }
+        setTimeout(() => box.replaceChildren(), 6000);
+      }
+      function remaining() { return Math.max(0, DURATION - (Date.now() - Number(state.startedAt))); }
+      function render() {
+        screens.forEach(s => $(s + '-screen').classList.toggle('active', state.screen === s));
+        $('student-pill').textContent = state.name + ' · Lớp ' + state.studentClass;
+        $('ticket-student').textContent = state.name + ' · Lớp ' + state.studentClass;
+        $('ticket-time').textContent = '⏱ Thời gian trả lời: ' + formatElapsed(state.elapsedMs);
+        const playable = state.screen === 'question';
+        $('answer-a').disabled = !playable;
+        $('answer-b').disabled = !playable;
+        document.querySelectorAll('input[name="safety-status"]').forEach(r => { r.disabled = !playable; });
+        $('submit-answer').disabled = !playable;
+        $('student-name').disabled = state.screen !== 'intro';
+        $('student-class').disabled = state.screen !== 'intro';
+        $('start-button').disabled = state.screen !== 'intro';
+        $('sound-label').textContent = 'Âm thanh: ' + (state.sound ? 'Bật' : 'Tắt');
+        $('sound-toggle').setAttribute('aria-pressed', String(state.sound));
+        $('sound-toggle').querySelector('svg')?.remove();
+        const icon = document.createElement('i'); icon.setAttribute('data-lucide', state.sound ? 'volume-2' : 'volume-x');
+        $('sound-toggle').prepend(icon); lucide.createIcons();
+        typesetMath();
+        updateTimer();
+      }
+      function updateTimer() {
+        if (state.screen !== 'question') return;
+        const ms = remaining();
+        if (ms === 0) { finish('timeout'); return; }
+        const seconds = Math.ceil(ms / 1000);
+        $('timer-value').textContent = String(Math.floor(seconds / 60)).padStart(2, '0') + ':' + String(seconds % 60).padStart(2, '0');
+        $('timer').classList.toggle('urgent', seconds <= 30);
+        if (seconds !== lastTick) { lastTick = seconds; tone(seconds <= 30 ? 880 : 650, .045, 'square', .009); }
+      }
+      function normalizeDecimal(str) {
+        return str.trim().replace(/\s+/g, '').replace('.', ',');
+      }
+      $('sound-toggle').addEventListener('click', () => { state.sound = !state.sound; save(); render(); if (state.sound) tone(760, .08); });
+      $('start-form').addEventListener('submit', e => {
+        e.preventDefault();
+        if (state.screen !== 'intro') return;
+        const name = $('student-name').value.trim(), studentClass = $('student-class').value.trim();
+        if (!name || !studentClass) return;
+        state = { ...state, name, studentClass, startedAt: Date.now(), elapsedMs: null, screen: 'question' };
+        if (!save()) { state.screen = 'intro'; state.startedAt = null; $('start-message').textContent = 'Không thể lưu lượt chơi trong trình duyệt này. Hãy bật bộ nhớ trình duyệt để bắt đầu.'; return; }
+        lastTick = -1; audio(); render(); $('answer-a').focus();
+      });
+      $('answer-form').addEventListener('submit', e => {
+        e.preventDefault();
+        if (state.screen !== 'question') return;
+        if (remaining() === 0) { updateTimer(); return; }
+        const valA = $('answer-a').value.trim();
+        const selectedStatus = document.querySelector('input[name="safety-status"]:checked');
+        const valB = normalizeDecimal($('answer-b').value);
+        if (!valA || !selectedStatus || !valB) {
+          $('answer-message').textContent = 'Em hãy điền đầy đủ đáp án câu a, chọn mức đạt chuẩn và nhập đáp án câu b trước khi gửi.';
+          if (!valA) $('answer-a').focus();
+          else if (!valB) $('answer-b').focus();
+          return;
+        }
+        $('answer-message').textContent = '';
+        const isCorrect = valA === '8' && selectedStatus.value === 'Chưa đạt' && valB === '1,23';
+        finish(isCorrect ? 'correct' : 'wrong');
+        if (state.screen === 'correct') celebrate(); else tone(310, .25, 'sine', .07);
+      });
+      $('answer-a').addEventListener('input', () => { $('answer-message').textContent = ''; });
+      $('answer-b').addEventListener('input', () => { $('answer-message').textContent = ''; });
+      document.querySelectorAll('input[name="safety-status"]').forEach(r => {
+        r.addEventListener('change', () => { $('answer-message').textContent = ''; });
+      });
+      $('student-name').value = state.name; $('student-class').value = state.studentClass;
+      if (state.screen === 'question' && remaining() === 0) { state.screen = 'timeout'; save(); }
+      render(); setInterval(updateTimer, 200);
+      window.addEventListener('storage', e => {
+        if (e.key !== KEY || !e.newValue) return;
+        try {
+          const latest = JSON.parse(e.newValue);
+          if (!screens.includes(latest.screen)) return;
+          state = { ...state, ...latest };
+          if (state.screen === 'question' && remaining() === 0) { state.screen = 'timeout'; save(); }
+          render();
+        } catch (_) {}
+      });
+    })();
+  </script>
+ </body>
+</html>
