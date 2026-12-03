@@ -347,13 +347,43 @@
       transform: rotate(-8deg);
     }
     .result p { max-width: 100%; margin: 0 auto 16px; font-size: 15.5px; }
+
     .gift-ticket {
+      position: relative;
+      overflow: hidden;
       margin: 14px auto 8px;
-      border: 2.5px dashed #e9b95a;
+     border: 2.5px dashed #e0a438;
       border-radius: 18px;
-      background: #fff8df;
-      padding: 18px 14px;
-      box-shadow: 0 6px 0 #f5e4b7;
+     background: #fff6dc;
+      padding: 18px 14px 16px;
+     box-shadow: 0 6px 0 #f2dfb0;
+      transition: background-color .25s, border-color .25s;
+    }
+    .gift-ticket.redeemed {
+      background: #eef2f3;
+      border-color: #9bb0b4;
+      box-shadow: 0 6px 0 #d5dfe1;
+    }
+    .live-strip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      margin-bottom: 8px;
+      border-radius: 999px;
+      background: #ffffffd9;
+      border: 1px solid #9fdad6;
+      font-size: 12px;
+      font-weight: 900;
+      color: #08686e;
+      font-variant-numeric: tabular-nums;
+    }
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #14a37f;
+      animation: blink 1s infinite;
     }
     .ticket-heading {
       font-size: 22px;
@@ -377,9 +407,15 @@
       margin: 0 0 8px;
     }
     .ticket-name { font-size: 16.5px; font-weight: 900; margin: 0 0 8px; overflow-wrap: anywhere; }
+    .ticket-meta {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      margin: 0 0 10px;
+    }
     .ticket-time {
       display: inline-block;
-      margin: 0 0 10px;
       padding: 6px 12px;
       border-radius: 999px;
       background: #fff;
@@ -389,12 +425,79 @@
       font-weight: 900;
       font-variant-numeric: tabular-nums;
     }
-    .ticket-note { font-size: 14px; margin: 0; }
+    .ticket-code {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: #08686e;
+      color: #fff;
+      font-size: 12.5px;
+      font-weight: 900;
+      letter-spacing: .08em;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .ticket-warning {
+      display: inline-block;
+      margin-bottom: 8px;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: #ffe7e7;
+      color: #a92836;
+      font-size: 12px;
+      font-weight: 800;
+    }
+    .ticket-note { font-size: 14px; margin: 0 0 12px; }
+
+    .staff-box {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1.5px dashed #9fdad6;
+    }
+    .redeem-btn {
+      position: relative;
+      overflow: hidden;
+      width: 100%;
+      min-height: 42px;
+      border: 1.5px solid #38b2b8;
+      border-radius: 12px;
+      background: #fff;
+      color: #08686e;
+      font-size: 13px;
+      font-weight: 900;
+      padding: 8px 12px;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .redeem-btn .hold-fill {
+      position: absolute;
+      inset: 0;
+      width: 0%;
+      background: #bcebe7;
+      z-index: 0;
+      transition: width linear;
+    }
+    .redeem-btn span {
+      position: relative;
+      z-index: 1;
+    }
+    .redeemed-stamp {
+      display: inline-block;
+      padding: 7px 14px;
+      border: 2px solid #b93443;
+      border-radius: 10px;
+      color: #b93443;
+      background: #fff5f6;
+      font-size: 13.5px;
+      font-weight: 900;
+      letter-spacing: .04em;
+      transform: rotate(-2deg);
+    }
 
     .confetti { pointer-events: none; position: fixed; inset: 0; overflow: hidden; z-index: 10; }
     .confetti-piece { position: absolute; top: -25px; width: 9px; height: 15px; opacity: .9; animation: fall linear forwards; }
     @keyframes fall { to { transform: translateY(110vh) rotate(850deg); opacity: 0; } }
     @keyframes pulse { 50% { transform: scale(1.04); } }
+    @keyframes blink { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .35; transform: scale(.8); } }
 
     @media (min-width: 540px) {
       .shell { width: min(100% - 28px, 640px); padding: 24px 0 40px; }
@@ -495,13 +598,27 @@
      <span class="eyebrow canva-tag">Hoàn thành thử thách</span>
      <h2 id="correct-title">Xuất xắc!</h2>
      <p>Chúc mừng em đã nhận được một phần quà đặc biệt!</p>
-     <div class="gift-ticket canva-card">
+     <div id="gift-ticket" class="gift-ticket canva-card">
+      <div class="live-strip" aria-label="Xác thực trực tiếp">
+       <span class="live-dot" aria-hidden="true"></span>
+       <span id="live-clock">PHIẾU TRỰC TIẾP · --:--:--</span>
+      </div>
       <div class="ticket-heading">PHIẾU NHẬN QUÀ ĐẶC BIỆT</div>
       <span class="gift-image" role="img" aria-label="Hộp quà">🎁🎁🎁</span>
       <div class="correct-text">CHÚC MỪNG</div>
       <div id="ticket-student" class="ticket-name"></div>
-      <div id="ticket-time" class="ticket-time"></div>
-      <p class="ticket-note">Hãy mang phiếu này đến bàn đổi quà để nhận quà nhé!.</p>
+      <div class="ticket-meta">
+       <div id="ticket-time" class="ticket-time"></div>
+       <div id="ticket-code" class="ticket-code"></div>
+      </div>
+      <div id="ticket-warning" class="ticket-warning" style="display:none;"></div>
+      <p class="ticket-note">Hãy mang phiếu này đến bàn đổi quà để nhận quà nhé! Không dùng ảnh chụp màn hình.</p>
+      <div class="staff-box" id="staff-box">
+       <button id="redeem-btn" class="redeem-btn" type="button">
+        <div id="hold-fill" class="hold-fill"></div>
+        <span id="redeem-label">Giữ 2 giây để xác nhận ĐÃ TRAO QUÀ (Giáo viên)</span>
+       </button>
+      </div>
      </div>
     </section>
 
@@ -523,12 +640,27 @@
   <div id="confetti" class="confetti" aria-hidden="true"></div>
   <script>
     (() => {
-      const KEY = 'math-challenge-3-over-2-v1';
+      const CHALLENGE_CODE = 'T4';
+      const SECRET_SALT = 'TOAN-TIN-2026';
+      const KEY = 'math-challenge-q4-v1';
       const DURATION = 300000;
+      const HOLD_MS = 2000;
       const screens = ['intro', 'question', 'correct', 'wrong', 'timeout'];
       const $ = id => document.getElementById(id);
-      let state = { screen: 'intro', name: '', studentClass: '', startedAt: null, elapsedMs: null, sound: true };
-      let audioContext, lastTick = -1;
+
+      let state = {
+        screen: 'intro',
+        name: '',
+        studentClass: '',
+        startedAt: null,
+        finishedAt: null,
+        elapsedMs: null,
+        verifyCode: '',
+        redeemedAt: null,
+        storageWarn: false,
+        sound: true
+      };
+      let audioContext, lastTick = -1, holdTimer = null;
 
       try {
         const saved = JSON.parse(localStorage.getItem(KEY) || 'null');
@@ -540,6 +672,27 @@
           window.MathJax.typesetPromise().catch(() => {});
         }
       }
+
+      function makeVerifyCode(name, studentClass, finishedAt, elapsedMs) {
+        const raw = `${CHALLENGE_CODE}|${name.trim().toLowerCase()}|${studentClass.trim().toLowerCase()}|${finishedAt}|${elapsedMs}|${SECRET_SALT}`;
+        let h1 = 0x811c9dc5, h2 = 0x1b873593;
+        for (let i = 0; i < raw.length; i++) {
+          const ch = raw.charCodeAt(i);
+          h1 ^= ch; h1 = Math.imul(h1, 0x01000193);
+          h2 ^= ch; h2 = Math.imul(h2, 0x85ebca6b);
+        }
+        const sig = ((h1 >>> 0).toString(36) + (h2 >>> 0).toString(36)).toUpperCase().slice(0, 6);
+        const sec = Math.max(0, Math.round(Number(elapsedMs || 0) / 1000));
+        return `${CHALLENGE_CODE}-${sig}-${sec}S`;
+      }
+
+      function formatClock(ts) {
+        const d = ts ? new Date(ts) : new Date();
+        return [d.getHours(), d.getMinutes(), d.getSeconds()]
+          .map(n => String(n).padStart(2, '0'))
+          .join(':');
+      }
+
       function formatElapsed(ms) {
         const totalSeconds = Math.max(0, Math.round(Number(ms || 0) / 1000));
         const minutes = Math.floor(totalSeconds / 60);
@@ -549,15 +702,30 @@
         }
         return `${seconds} giây`;
       }
-      function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); return true; } catch (_) { return false; } }
+
+      function save() {
+        try {
+          localStorage.setItem(KEY, JSON.stringify(state));
+          return true;
+        } catch (_) {
+          return false;
+        }
+      }
+
       function finish(screen) {
         if (state.screen !== 'question') return;
-        const usedMs = Math.min(DURATION, Math.max(0, Date.now() - Number(state.startedAt || Date.now())));
+        const now = Date.now();
+        const usedMs = Math.min(DURATION, Math.max(0, now - Number(state.startedAt || now)));
+        state.finishedAt = now;
         state.elapsedMs = usedMs;
         state.screen = screen;
-        save();
+        if (screen === 'correct') {
+          state.verifyCode = makeVerifyCode(state.name, state.studentClass, now, usedMs);
+        }
+        if (!save()) state.storageWarn = true;
         render();
       }
+
       function audio() {
         try {
           audioContext ||= new (window.AudioContext || window.webkitAudioContext)();
@@ -565,6 +733,7 @@
           return audioContext;
         } catch (_) { return null; }
       }
+
       function tone(frequency, duration, type = 'sine', volume = .035, delay = 0) {
         if (!state.sound) return;
         const ctx = audio(); if (!ctx) return;
@@ -573,6 +742,7 @@
         gain.gain.setValueAtTime(volume, time); gain.gain.exponentialRampToValueAtTime(.001, time + duration);
         osc.connect(gain); gain.connect(ctx.destination); osc.start(time); osc.stop(time + duration);
       }
+
       function celebrate() {
         [523, 659, 784, 1047].forEach((f, i) => tone(f, .24, 'sine', .09, i * .13));
         const box = $('confetti'); box.replaceChildren();
@@ -586,12 +756,38 @@
         }
         setTimeout(() => box.replaceChildren(), 6000);
       }
+
       function remaining() { return Math.max(0, DURATION - (Date.now() - Number(state.startedAt))); }
+
+      function renderTicketState() {
+        const ticket = $('gift-ticket');
+        const staffBox = $('staff-box');
+        ticket.classList.toggle('redeemed', Boolean(state.redeemedAt));
+
+        if (state.redeemedAt) {
+          staffBox.innerHTML = `<div class="redeemed-stamp">✓ ĐÃ TRAO QUÀ LÚC ${formatClock(state.redeemedAt)}</div>`;
+        }
+
+        const warnEl = $('ticket-warning');
+        if (state.storageWarn) {
+          warnEl.style.display = 'inline-block';
+          warnEl.textContent = '⚠ Trình duyệt ẩn danh / không lưu được phiên';
+        } else {
+          warnEl.style.display = 'none';
+        }
+      }
+
       function render() {
         screens.forEach(s => $(s + '-screen').classList.toggle('active', state.screen === s));
         $('student-pill').textContent = state.name + ' · Lớp ' + state.studentClass;
         $('ticket-student').textContent = state.name + ' · Lớp ' + state.studentClass;
-        $('ticket-time').textContent = '⏱ Thời gian trả lời: ' + formatElapsed(state.elapsedMs);
+
+        const doneClock = state.finishedAt ? ` (lúc ${formatClock(state.finishedAt)})` : '';
+        $('ticket-time').textContent = '⏱ Thời gian trả lời: ' + formatElapsed(state.elapsedMs) + doneClock;
+        $('ticket-code').textContent = 'MÃ PHIẾU: ' + (state.verifyCode || makeVerifyCode(state.name, state.studentClass, state.finishedAt || 0, state.elapsedMs || 0));
+
+        renderTicketState();
+
         const playable = state.screen === 'question';
         $('answer-a').disabled = !playable;
         $('answer-b').disabled = !playable;
@@ -600,14 +796,21 @@
         $('student-name').disabled = state.screen !== 'intro';
         $('student-class').disabled = state.screen !== 'intro';
         $('start-button').disabled = state.screen !== 'intro';
-        $('sound-label').textContent = 'Âm thanh: ' + (state.sound ? 'Bật' : 'Tắt');
-        $('sound-toggle').setAttribute('aria-pressed', String(state.sound));
-        $('sound-toggle').querySelector('svg')?.remove();
-        const icon = document.createElement('i'); icon.setAttribute('data-lucide', state.sound ? 'volume-2' : 'volume-x');
-        $('sound-toggle').prepend(icon); lucide.createIcons();
+
+        const soundBtn = $('sound-toggle');
+        soundBtn.setAttribute('aria-pressed', String(state.sound));
+        soundBtn.innerHTML = `<i data-lucide="${state.sound ? 'volume-2' : 'volume-x'}"></i><span id="sound-label">Âm thanh: ${state.sound ? 'Bật' : 'Tắt'}</span>`;
+        lucide.createIcons();
+
         typesetMath();
         updateTimer();
       }
+
+      function updateLiveClock() {
+        if (state.screen !== 'correct') return;
+        $('live-clock').textContent = 'PHIẾU TRỰC TIẾP · ' + formatClock();
+      }
+
       function updateTimer() {
         if (state.screen !== 'question') return;
         const ms = remaining();
@@ -617,19 +820,75 @@
         $('timer').classList.toggle('urgent', seconds <= 30);
         if (seconds !== lastTick) { lastTick = seconds; tone(seconds <= 30 ? 880 : 650, .045, 'square', .009); }
       }
+
       function normalizeDecimal(str) {
         return str.trim().replace(/\s+/g, '').replace('.', ',');
       }
+
+      function setupRedeemHold() {
+        const btn = $('redeem-btn');
+        const fill = $('hold-fill');
+        const label = $('redeem-label');
+        if (!btn) return;
+
+        const cancelHold = () => {
+          if (holdTimer) {
+            clearTimeout(holdTimer);
+            holdTimer = null;
+          }
+          if (!state.redeemedAt && fill && label) {
+            fill.style.transitionDuration = '0.15s';
+            fill.style.width = '0%';
+            label.textContent = 'Giữ 2 giây để xác nhận ĐÃ TRAO QUÀ (Giáo viên)';
+          }
+        };
+
+        const startHold = e => {
+          if (state.redeemedAt) return;
+          if (e.type === 'mousedown' && e.button !== 0) return;
+          fill.style.transitionDuration = (HOLD_MS / 1000) + 's';
+          fill.style.width = '100%';
+          label.textContent = 'Đang xác nhận trao quà...';
+          holdTimer = setTimeout(() => {
+            holdTimer = null;
+            state.redeemedAt = Date.now();
+            save();
+            tone(880, .18, 'sine', .08);
+            renderTicketState();
+          }, HOLD_MS);
+        };
+
+        btn.addEventListener('pointerdown', startHold);
+        btn.addEventListener('pointerup', cancelHold);
+        btn.addEventListener('pointerleave', cancelHold);
+        btn.addEventListener('pointercancel', cancelHold);
+      }
+
       $('sound-toggle').addEventListener('click', () => { state.sound = !state.sound; save(); render(); if (state.sound) tone(760, .08); });
+
       $('start-form').addEventListener('submit', e => {
         e.preventDefault();
         if (state.screen !== 'intro') return;
         const name = $('student-name').value.trim(), studentClass = $('student-class').value.trim();
         if (!name || !studentClass) return;
-        state = { ...state, name, studentClass, startedAt: Date.now(), elapsedMs: null, screen: 'question' };
-        if (!save()) { state.screen = 'intro'; state.startedAt = null; $('start-message').textContent = 'Không thể lưu lượt chơi trong trình duyệt này. Hãy bật bộ nhớ trình duyệt để bắt đầu.'; return; }
+        state = {
+          ...state,
+          name,
+          studentClass,
+          startedAt: Date.now(),
+          finishedAt: null,
+          elapsedMs: null,
+          verifyCode: '',
+          redeemedAt: null,
+          storageWarn: false,
+          screen: 'question'
+        };
+        if (!save()) {
+          state.storageWarn = true;
+        }
         lastTick = -1; audio(); render(); $('answer-a').focus();
       });
+
       $('answer-form').addEventListener('submit', e => {
         e.preventDefault();
         if (state.screen !== 'question') return;
@@ -648,14 +907,25 @@
         finish(isCorrect ? 'correct' : 'wrong');
         if (state.screen === 'correct') celebrate(); else tone(310, .25, 'sine', .07);
       });
+
       $('answer-a').addEventListener('input', () => { $('answer-message').textContent = ''; });
       $('answer-b').addEventListener('input', () => { $('answer-message').textContent = ''; });
       document.querySelectorAll('input[name="safety-status"]').forEach(r => {
         r.addEventListener('change', () => { $('answer-message').textContent = ''; });
       });
-      $('student-name').value = state.name; $('student-class').value = state.studentClass;
+
+      $('student-name').value = state.name;
+      $('student-class').value = state.studentClass;
       if (state.screen === 'question' && remaining() === 0) { state.screen = 'timeout'; save(); }
-      render(); setInterval(updateTimer, 200);
+
+      setupRedeemHold();
+      render();
+      updateLiveClock();
+      setInterval(() => {
+        updateTimer();
+        updateLiveClock();
+      }, 200);
+
       window.addEventListener('storage', e => {
         if (e.key !== KEY || !e.newValue) return;
         try {
